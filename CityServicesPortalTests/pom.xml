@@ -13,6 +13,7 @@
         <module>topic-02-page-object-model</module>
         <module>topic-01-selenium-basics</module>
         <module>topic-06-webdriver-actions-advance</module>
+        <module>topic-07-steramApi-lambda-functions</module>
     </modules>
 
     <properties>

@@ -59,9 +59,7 @@ public class Header {
                 ExpectedConditions.elementToBeClickable(NEW_REQUESTS)
         );
 
-
         link.click();
-
 
         for (String handle : driver.getWindowHandles()) {
             driver.switchTo().window(handle);
@@ -70,6 +68,7 @@ public class Header {
 
         wait.until(ExpectedConditions.urlContains("/citizen/requests/new"));
     }
+
     public String getCurrentUserRole(){
 
         click(USER_MENU_BUTTON);

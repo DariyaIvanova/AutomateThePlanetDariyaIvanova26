@@ -1,6 +1,8 @@
 package pages;
 
+import org.junit.jupiter.api.Assertions;
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -91,5 +93,34 @@ public class LoginPage {
         driver.findElement(ADMINISTRATOR_AGENT_LOGIN).click();
         driver.findElement(LOGIN_BUTTON).click();
     }
+
+
+
+    public void loginWithWrongCitizenPassword(String wrongPassword) {
+
+        // Fill the valid demo citizen credentials
+        driver.findElement(DEMO_CITIZEN_LOGIN).click();
+
+        // Replace the valid password with an incorrect one
+        WebElement passwordField = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(PASSWORD)
+        );
+
+        passwordField.sendKeys(Keys.chord(Keys.CONTROL, "a"));
+        passwordField.sendKeys(Keys.BACK_SPACE);
+        passwordField.sendKeys(wrongPassword);
+
+        // Verify that the password field contains the incorrect password
+        Assertions.assertEquals(
+                wrongPassword,
+                passwordField.getDomProperty("value"),
+                "Password field contains an unexpected value"
+        );
+
+        // Attempt login
+        clickLogin();
+    }
+
+
 
 }

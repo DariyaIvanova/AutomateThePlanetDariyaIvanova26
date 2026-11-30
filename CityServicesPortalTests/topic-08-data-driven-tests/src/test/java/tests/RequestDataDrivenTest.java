@@ -24,6 +24,7 @@ import java.util.stream.Stream;
 
 public class RequestDataDrivenTest extends BaseTest {
 
+//Чете данните от requests.json чрез Jackson и @MethodSource, създава заявки и проверява приоритетите им.
     @ParameterizedTest(name = "[{index}] {0}")
     @MethodSource("requestsFromJson")
     public void requestFromJson_isSubmittedWithCorrectPriority(NewRequestData data) {
@@ -85,9 +86,15 @@ Selenium + Assertions
         List<RequestRow> requests = myRequestPage.getRequestRows();
 
         // Assert - Verify the saved priority
-        List<RequestRow> createdRequests = requests.stream()
-                .filter(request -> request.title().equals(requestTitle))
-                .toList();
+        List<RequestRow> createdRequests = wait.until(webDriver -> {
+
+            List<RequestRow> matchingRequests = myRequestPage.getRequestRows()
+                    .stream()
+                    .filter(request -> request.title().equals(requestTitle))
+                    .toList();
+
+            return matchingRequests.isEmpty() ? null : matchingRequests;
+        });
 
         Assertions.assertEquals(
                 1,
@@ -102,7 +109,7 @@ Selenium + Assertions
         );
     }
 
-
+//Използва @EnumSource, за да провери автоматично всички стойности на Priority
     @ParameterizedTest(name = "[{index}] Priority {0} is saved correctly")
     @EnumSource(Priority.class) //Как работи @EnumSource - казва на JUnit да изпълни теста по веднъж за всяка стойност от Priority
     public void everyPriority_isSavedCorrectly(Priority priority) {
@@ -155,11 +162,15 @@ Selenium + Assertions
         ));
 
         // Assert - Verify the saved priority
-        List<RequestRow> createdRequests = myRequestPage.getRequestRows()
-                .stream()
-                .filter(request -> request.title().equals(requestTitle))
-                .toList();
+        List<RequestRow> createdRequests = wait.until(webDriver -> {
 
+            List<RequestRow> matchingRequests = myRequestPage.getRequestRows()
+                    .stream()
+                    .filter(request -> request.title().equals(requestTitle))
+                    .toList();
+
+            return matchingRequests.isEmpty() ? null : matchingRequests;
+        });
         Assertions.assertEquals(
                 1,
                 createdRequests.size(),

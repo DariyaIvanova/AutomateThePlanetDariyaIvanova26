@@ -1,0 +1,4 @@
+scenario,password
+Wrong password,WrongPassword123
+Incorrect numeric password,123456789
+Incorrect special password,InvalidPass!2026

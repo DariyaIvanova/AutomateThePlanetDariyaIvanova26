@@ -1,0 +1,24 @@
+[
+  {
+    "title": "Broken streetlight",
+    "category": "public-safety",
+    "priority": "HIGH"
+  },
+  {
+    "title": "Damaged road",
+    "category": "roads-and-infrastructure",
+    "priority": "URGENT"
+  },
+  {
+    "title": "Street maintenance request",
+    "category": "roads-and-infrastructure",
+    "priority": "MEDIUM"
+  },
+  {
+    "title": "Park bench maintenance",
+    "category": "public-safety",
+    "priority": "LOW"
+  }
+]
+
+

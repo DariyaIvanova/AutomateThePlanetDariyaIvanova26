@@ -1,10 +1,8 @@
 
 package pages;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.JavascriptExecutor;
+import org.junit.jupiter.api.Assertions;
+import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -42,14 +40,42 @@ public class NewRequestPage {
     private final By SUBMIT = By.xpath("//button[@data-testid='cs-new-request-wizard-submit']");
     private final By BACK = By.xpath("//button[@data-testid='cs-new-request-wizard-back']");
 
+
     public void fillBasicInformation(String title,
                                      String description,
                                      String category,
                                      String priority) {
 
-        wait.until(ExpectedConditions.visibilityOfElementLocated(TITLE)).sendKeys(title);
-        wait.until(ExpectedConditions.visibilityOfElementLocated(DESCRIPTION)).sendKeys(description);
+        WebElement titleField = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(TITLE)
+        );
+
+        titleField.sendKeys(Keys.chord(Keys.CONTROL, "a"));
+        titleField.sendKeys(Keys.BACK_SPACE);
+        titleField.sendKeys(title);
+
+        Assertions.assertEquals(
+                title,
+                titleField.getDomProperty("value"),
+                "Title field contains an incorrect value"
+        );
+
+        WebElement descriptionField = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(DESCRIPTION)
+        );
+
+        descriptionField.sendKeys(Keys.chord(Keys.CONTROL, "a"));
+        descriptionField.sendKeys(Keys.BACK_SPACE);
+        descriptionField.sendKeys(description);
+
+        Assertions.assertEquals(
+                description,
+                descriptionField.getDomProperty("value"),
+                "Description field contains an incorrect value"
+        );
+
         wait.until(ExpectedConditions.elementToBeClickable(CATEGORY)).click();
+
         wait.until(ExpectedConditions.elementToBeClickable(
                 By.xpath("//li[@data-value='" + category + "']")
         )).click();
@@ -75,7 +101,7 @@ public class NewRequestPage {
 
         wait.until(ExpectedConditions.elementToBeClickable(priorityLocator)).click();
 
-        driver.findElement(NEXT).click();
+        wait.until(ExpectedConditions.elementToBeClickable(NEXT)).click();
     }
 
     public void fillBasicInformation(String title,
@@ -85,28 +111,125 @@ public class NewRequestPage {
         fillBasicInformation(title, description, category, "HIGH");
     }
 
+
+
     public void fillLocationDetails(String street, String city,
                                     String postalCode, String location) {
 
-        driver.findElement(STREET).sendKeys(street);
-        driver.findElement(CITY).sendKeys(city);
-        driver.findElement(POSTAL_CODE).sendKeys(postalCode);
-        driver.findElement(LOCATION).sendKeys(location);
-        driver.findElement(NEXT).click();
+        WebElement streetField = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(STREET)
+        );
+
+        streetField.sendKeys(Keys.chord(Keys.CONTROL, "a"));
+        streetField.sendKeys(Keys.BACK_SPACE);
+        streetField.sendKeys(street);
+
+        Assertions.assertEquals(
+                street,
+                streetField.getDomProperty("value"),
+                "Street field contains an incorrect value"
+        );
+
+        WebElement cityField = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(CITY)
+        );
+
+        cityField.sendKeys(Keys.chord(Keys.CONTROL, "a"));
+        cityField.sendKeys(Keys.BACK_SPACE);
+        cityField.sendKeys(city);
+
+        Assertions.assertEquals(
+                city,
+                cityField.getDomProperty("value"),
+                "City field contains an incorrect value"
+        );
+
+        WebElement postalCodeField = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(POSTAL_CODE)
+        );
+
+        postalCodeField.sendKeys(Keys.chord(Keys.CONTROL, "a"));
+        postalCodeField.sendKeys(Keys.BACK_SPACE);
+        postalCodeField.sendKeys(postalCode);
+
+        Assertions.assertEquals(
+                postalCode,
+                postalCodeField.getDomProperty("value"),
+                "Postal code field contains an incorrect value"
+        );
+
+        WebElement locationField = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(LOCATION)
+        );
+
+        locationField.sendKeys(Keys.chord(Keys.CONTROL, "a"));
+        locationField.sendKeys(Keys.BACK_SPACE);
+        locationField.sendKeys(location);
+
+        Assertions.assertEquals(
+                location,
+                locationField.getDomProperty("value"),
+                "Location field contains an incorrect value"
+        );
+
+        wait.until(ExpectedConditions.elementToBeClickable(NEXT)).click();
     }
+
 
     public void fillContactInformation(String email, String phone) {
 
-        driver.findElement(EMAIL).sendKeys(email);
-        driver.findElement(PHONE).sendKeys(phone);
-        driver.findElement(NEXT).click();
+        WebElement emailField = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(EMAIL)
+        );
+
+        emailField.sendKeys(Keys.chord(Keys.CONTROL, "a"));
+        emailField.sendKeys(Keys.BACK_SPACE);
+        emailField.sendKeys(email);
+
+        Assertions.assertEquals(
+                email,
+                emailField.getDomProperty("value"),
+                "Email field contains an incorrect value"
+        );
+
+        WebElement phoneField = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(PHONE)
+        );
+
+        phoneField.sendKeys(Keys.chord(Keys.CONTROL, "a"));
+        phoneField.sendKeys(Keys.BACK_SPACE);
+        phoneField.sendKeys(phone);
+
+        Assertions.assertEquals(
+                phone,
+                phoneField.getDomProperty("value"),
+                "Phone field contains an incorrect value"
+        );
+
+        wait.until(ExpectedConditions.elementToBeClickable(NEXT)).click();
     }
+
+
+
+
 
     public void fillAdditionalDetails() {
 
-        driver.findElement(AGREE_TERMS).click();
-        driver.findElement(NEXT).click();
+        WebElement agreeTerms = wait.until(
+                ExpectedConditions.elementToBeClickable(AGREE_TERMS)
+        );
+
+        WebElement checkbox = agreeTerms.findElement(
+                By.xpath(".//input[@type='checkbox']")
+        );
+
+        if (!checkbox.isSelected()) {
+            agreeTerms.click();
+        }
+
+        wait.until(ExpectedConditions.elementToBeClickable(NEXT)).click();
     }
+
 
     public void submitRequest() {
         driver.findElement(SUBMIT).click();

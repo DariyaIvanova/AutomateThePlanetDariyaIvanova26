@@ -15,6 +15,7 @@
         <module>topic-06-webdriver-actions-advance</module>
         <module>topic-07-steramApi-lambda-functions</module>
         <module>topic-08-data-driven-tests</module>
+        <module>topic-09-reflectionAPI-files</module>
     </modules>
 
     <properties>

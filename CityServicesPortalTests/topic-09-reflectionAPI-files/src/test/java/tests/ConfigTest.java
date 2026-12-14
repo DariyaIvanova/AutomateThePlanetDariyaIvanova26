@@ -17,4 +17,5 @@ public class ConfigTest extends BaseTest {
                 "Login page was not opened"
         );
     }
+
 }

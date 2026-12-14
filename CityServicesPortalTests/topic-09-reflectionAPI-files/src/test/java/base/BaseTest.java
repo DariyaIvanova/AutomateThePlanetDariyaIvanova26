@@ -13,7 +13,10 @@ import java.nio.file.Path;
 import java.io.InputStream;
 import java.time.Duration;
 import java.util.Properties;
+import extensions.TestLogger;
+import org.junit.jupiter.api.extension.ExtendWith;
 
+@ExtendWith(TestLogger.class)
 public abstract class BaseTest {
 
     protected static String BASE_URL;

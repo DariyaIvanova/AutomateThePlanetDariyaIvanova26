@@ -1,6 +1,7 @@
 
 package pages;
 
+import annotations.PageUrl;
 import models.RequestCsvRow;
 import models.RequestRow;
 import org.openqa.selenium.By;
@@ -13,6 +14,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import java.util.ArrayList;
 import java.util.List;
 
+@PageUrl("/citizen/requests")
 public class MyRequestPage extends BasePage {
 
     public MyRequestPage(WebDriver driver, WebDriverWait wait) {

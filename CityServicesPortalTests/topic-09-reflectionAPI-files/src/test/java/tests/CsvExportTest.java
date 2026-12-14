@@ -13,6 +13,7 @@ import java.nio.file.Path;
 import java.util.stream.Stream;
 import models.RequestCsvRow;
 import java.util.List;
+import pages.Pages;
 
 public class CsvExportTest extends BaseTest {
 
@@ -31,17 +32,18 @@ public class CsvExportTest extends BaseTest {
 
         // Влизаме като Citizen
         LoginPage loginPage = new LoginPage(driver, wait);
-        MyRequestPage myRequestPage = new MyRequestPage(driver, wait);
 
         driver.get(BASE_URL);
         loginPage.citizenPrefillLogin();
 
+
         wait.until(ExpectedConditions.urlContains("/dashboard"));
+        // Отваряме страницата и създаваме Page Object чрез Reflection
+        //Вместо ръчно да създаваме MyRequestPage и да отваряме адреса с driver.get(), вече използваме:
+        MyRequestPage myRequestPage = Pages.open(driver, MyRequestPage.class);
 
-        // Отваряме My Requests
-        driver.get("http://localhost:5173/citizen/requests");
 
-       //Така запазваме данните от таблицата, преди да изтеглим CSV файла
+        //Така запазваме данните от таблицата, преди да изтеглим CSV файла
        List<RequestCsvRow> gridRows = myRequestPage.getRequestCsvRows();
 
         // Експортираме CSV

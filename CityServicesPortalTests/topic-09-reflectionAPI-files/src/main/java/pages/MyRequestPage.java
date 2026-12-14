@@ -102,7 +102,12 @@ public class MyRequestPage extends BasePage {
     public List<RequestCsvRow> getRequestCsvRows() {
 
         List<RequestCsvRow> requests = new ArrayList<>();
-        List<WebElement> rows = driver.findElements(REQUEST_ROWS);
+        // Изчакваме редовете да се появят в таблицата
+        // Изчакваме таблицата да съдържа 10 реда
+        List<WebElement> rows = wait.until(driver -> {
+            List<WebElement> foundRows = driver.findElements(REQUEST_ROWS);
+            return foundRows.size() == 10 ? foundRows : null;
+        });
 
         for (WebElement row : rows) {
 
@@ -122,13 +127,23 @@ public class MyRequestPage extends BasePage {
         return requests;
     }
 
+
+
+
     public void exportToCsv() {
 
         // Отваряме менюто Export
         wait.until(ExpectedConditions.elementToBeClickable(EXPORT_BUTTON)).click();
 
-        // Избираме Download as CSV
+        // Изчакваме менюто да се появи
+        wait.until(ExpectedConditions.visibilityOfElementLocated(
+                By.xpath("//ul[@role='menu']")
+        ));
+
+        // Изтегляме CSV файла
         wait.until(ExpectedConditions.elementToBeClickable(DOWNLOAD_CSV)).click();
     }
+
+
 
 }

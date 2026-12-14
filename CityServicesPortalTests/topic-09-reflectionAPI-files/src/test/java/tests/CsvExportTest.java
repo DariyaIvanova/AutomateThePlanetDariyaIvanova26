@@ -41,6 +41,9 @@ public class CsvExportTest extends BaseTest {
         // Отваряме My Requests
         driver.get("http://localhost:5173/citizen/requests");
 
+       //Така запазваме данните от таблицата, преди да изтеглим CSV файла
+       List<RequestCsvRow> gridRows = myRequestPage.getRequestCsvRows();
+
         // Експортираме CSV
         myRequestPage.exportToCsv();
 
@@ -60,6 +63,34 @@ public class CsvExportTest extends BaseTest {
                 Files.size(csvFile) > 0,
                 "CSV file is empty"
         );
+
+
+        // Прочитаме всички редове от CSV файла
+        List<String> lines = Files.readAllLines(csvFile);
+
+        // Пропускаме заглавния ред и взимаме Request ID и Title
+        List<RequestCsvRow> csvRows = lines.stream()
+                .skip(1)
+                .map(line -> {
+                    String[] columns = line.split(",", -1);
+                    return new RequestCsvRow(columns[0], columns[1]);
+                })
+                .toList();
+
+
+        // Сравняваме редовете от файла с тези от таблицата
+        Assertions.assertEquals(
+               gridRows,
+                csvRows,
+                "CSV data does not match My Requests table"
+        );
+        //Как работи?
+        //- Files.readAllLines(csvFile) прочита файла.
+        //- .skip(1) пропуска заглавния ред.
+        //- split(",", -1) разделя колоните.-1 означава да се запазят и празните полета в края на реда.
+        //- columns[0] е Request ID, а columns[1] е Title.
+        //- Assertions.assertEquals() сравнява двата списъка от RequestCsvRow.
+
 
         System.out.println("Downloaded CSV: " + csvFile.getFileName());
     }

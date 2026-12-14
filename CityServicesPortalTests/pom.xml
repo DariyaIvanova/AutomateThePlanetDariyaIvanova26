@@ -16,6 +16,7 @@
         <module>topic-07-steramApi-lambda-functions</module>
         <module>topic-08-data-driven-tests</module>
         <module>topic-09-reflectionAPI-files</module>
+        <module>topic-10-components-dynamic-locators</module>
     </modules>
 
     <properties>

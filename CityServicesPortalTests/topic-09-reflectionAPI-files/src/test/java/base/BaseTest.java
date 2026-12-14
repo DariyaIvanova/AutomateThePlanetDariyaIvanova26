@@ -24,8 +24,6 @@ public abstract class BaseTest {
     protected WebDriver driver;
     protected WebDriverWait wait;
 
-
-
     //Properties прочита настройките от файла.
     //System.getProperty() проверява дали сме подали стойност чрез -D. Ако няма такава, използва стойността от файла.
     //Boolean.parseBoolean() преобразува true или false.

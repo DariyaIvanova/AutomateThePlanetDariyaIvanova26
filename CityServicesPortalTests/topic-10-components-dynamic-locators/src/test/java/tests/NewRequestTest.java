@@ -6,6 +6,7 @@ import components.Header;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import pages.LoginPage;
+import pages.MyRequestPage;
 import pages.NewRequestPage;
 
 public class NewRequestTest extends BaseTest {
@@ -105,5 +106,49 @@ public class NewRequestTest extends BaseTest {
                 "Wizard moved to the next step despite invalid title"
         );
     }
+
+
+    @Test
+    public void findRequestByCodeTest() {
+
+        // Влизаме като Citizen
+        LoginPage loginPage = new LoginPage(driver, wait);
+        loginPage.open();
+        loginPage.citizenPrefillLogin();
+
+        // Отваряме My Requests
+        Header header = new Header(driver, wait);
+        header.openMyRequests();
+
+        MyRequestPage myRequestPage = new MyRequestPage(driver, wait);
+
+        // Тук ще поставим реален Request ID от таблицата
+        String requestCode = "REQ-2026-287418";
+
+        // Проверяваме дали намираме точния ред
+        Assertions.assertTrue(
+                myRequestPage.row(requestCode).isDisplayed(),
+                "Request row was not found: " + requestCode
+        );
+
+        // Отваряме подробностите за намерената заявка
+        myRequestPage.openDetailsByCode(requestCode);
+
+
+       // Проверяваме дали сме напуснали страницата My Requests
+        Assertions.assertNotEquals(
+                "http://localhost:5173/citizen/requests",
+                driver.getCurrentUrl(),
+                "Request details page was not opened"
+        );
+
+        // Проверяваме, че е отворена точно търсената заявка
+        Assertions.assertEquals(
+                requestCode,
+                myRequestPage.getOpenedRequestCode(),
+                "Opened request has an incorrect Request ID"
+        );
+    }
+
 
 }

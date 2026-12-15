@@ -5,227 +5,149 @@ import org.junit.jupiter.api.Assertions;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import components.TextField;
+import components.MuiSelect;
+import components.RadioGroup;
+import components.ButtonField;
+import components.CheckboxField;
 
 public class NewRequestPage {
 
+    //казва какъв тип е полето. - декларация
     private final WebDriver driver;
     private final WebDriverWait wait;
+    private final TextField title;
+    private final TextField description;
+    private final MuiSelect category;
+    private final RadioGroup priority;
+    private final ButtonField nextButton;
+    private final TextField street;
+    private final TextField city;
+    private final TextField postalCode;
+    private final TextField location;
+    private final TextField email;
+    private final TextField phone;
+    private final CheckboxField agreeTerms;
+    private final ButtonField submitButton;
 
     public NewRequestPage(WebDriver driver, WebDriverWait wait) {
         this.driver = driver;
         this.wait = wait;
+
+        //Инициализация:създава обекта и го присвоява на полето.
+        this.title = new TextField(driver, "new-request", "title");
+        this.description = new TextField(driver, "new-request", "description");
+        this.category = new MuiSelect(wait, "cs-new-request-category");
+        this.priority = new RadioGroup(driver, "priority");
+        this.nextButton = new ButtonField(driver, "new-request", "wizard-next");
+        this.street = new TextField(driver, "new-request", "street-address");
+        this.city = new TextField(driver, "new-request", "city");
+        this.postalCode = new TextField(driver, "new-request", "postal-code");
+        this.location = new TextField(driver, "new-request", "location-text");
+        this.email = new TextField(driver, "new-request", "email");
+        this.phone = new TextField(driver, "new-request", "phone");
+        this.agreeTerms = new CheckboxField(driver, "new-request", "agree-terms");
+        this.submitButton = new ButtonField(driver, "new-request", "wizard-submit");
     }
 
-    private final By TITLE = By.xpath("//*[@data-testid='cs-new-request-title']//input");
-    private final By DESCRIPTION = By.xpath("//*[@data-testid='cs-new-request-description']//textarea");
-    private final By CATEGORY = By.xpath("//*[@data-testid='cs-new-request-category']");
-
-    private final By STREET = By.xpath("//*[@data-testid='cs-new-request-street-address']//input");
-    private final By CITY = By.xpath("//*[@data-testid='cs-new-request-city']//input");
-    private final By POSTAL_CODE = By.xpath("//*[@data-testid='cs-new-request-postal-code']//input");
-    private final By LOCATION = By.xpath("//*[@data-testid='cs-new-request-location-text']//input");
-
-    private final By EMAIL = By.xpath("//*[@data-testid='cs-new-request-email']//input");
-    private final By PHONE = By.xpath("//*[@data-testid='cs-new-request-phone']//input");
-
-    private final By AGREE_TERMS = By.xpath("//*[@data-testid='cs-new-request-agree-terms']");
-    private final By SUCCESS = By.xpath("//*[@data-testid='cs-form-submit-success']");
-    private final By ERROR = By.xpath("//*[@data-testid='cs-form-submit-error']");
     private final By WIZARD = By.xpath("//*[@data-testid='cs-new-request-wizard']");
-
-    private final By NEXT = By.xpath("//button[@data-testid='cs-new-request-wizard-next']");
-    private final By SUBMIT = By.xpath("//button[@data-testid='cs-new-request-wizard-submit']");
     private final By BACK = By.xpath("//button[@data-testid='cs-new-request-wizard-back']");
 
+    public void fillBasicInformation(String requestTitle,
+                                     String requestDescription,
+                                     String requestCategory,
+                                     String requestPriority) {
 
-    public void fillBasicInformation(String title,
-                                     String description,
-                                     String category,
-                                     String priority) {
-
-        WebElement titleField = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(TITLE)
-        );
-
-        titleField.sendKeys(Keys.chord(Keys.CONTROL, "a"));
-        titleField.sendKeys(Keys.BACK_SPACE);
-        titleField.sendKeys(title);
+        // Попълваме заглавието
+        title.type(requestTitle);
 
         Assertions.assertEquals(
-                title,
-                titleField.getDomProperty("value"),
+                requestTitle,
+                title.value(),
                 "Title field contains an incorrect value"
         );
 
-        WebElement descriptionField = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(DESCRIPTION)
-        );
-
-        descriptionField.sendKeys(Keys.chord(Keys.CONTROL, "a"));
-        descriptionField.sendKeys(Keys.BACK_SPACE);
-        descriptionField.sendKeys(description);
+        // Попълваме описанието
+        description.type(requestDescription);
 
         Assertions.assertEquals(
-                description,
-                descriptionField.getDomProperty("value"),
+                requestDescription,
+                description.value(),
                 "Description field contains an incorrect value"
         );
 
-        wait.until(ExpectedConditions.elementToBeClickable(CATEGORY)).click();
+        // Избираме категорията и приоритета
+        category.select(requestCategory);
+        priority.choose(requestPriority);
 
-        wait.until(ExpectedConditions.elementToBeClickable(
-                By.xpath("//li[@data-value='" + category + "']")
-        )).click();
-
-// този локатор ще се изгражда динамично според подадения приоритет:
-        By priorityLocator = By.xpath(
-                "//input[@name='priority' and @value='" + priority + "']/ancestor::label[1]"
-        );
-
-
-        WebElement priorityElement = wait.until(
-                ExpectedConditions.presenceOfElementLocated(priorityLocator)
-        );
-
-        ((JavascriptExecutor) driver).executeScript(
-                "arguments[0].scrollIntoView({block: 'center'});",
-                priorityElement
-        );
-
-        wait.until(ExpectedConditions.elementToBeClickable(priorityLocator)).click();
-
-        wait.until(ExpectedConditions.elementToBeClickable(NEXT)).click();
-
-        System.out.println("Current wizard content:");
-        System.out.println(driver.findElement(WIZARD).getText());
+        // Преминаваме към следващата стъпка
+        nextButton.click();
     }
 
-    public void fillBasicInformation(String title,
-                                     String description,
-                                     String category) {
+    public void fillLocationDetails(String streetAddress, String cityName,
+                                    String postal, String locationText) {
 
-        fillBasicInformation(title, description, category, "HIGH");
+        // Попълваме адреса
+        street.type(streetAddress);
+        Assertions.assertEquals(streetAddress, street.value());
+
+        // Попълваме града
+        city.type(cityName);
+        Assertions.assertEquals(cityName, city.value());
+
+        // Попълваме пощенския код
+        postalCode.type(postal);
+        Assertions.assertEquals(postal, postalCode.value());
+
+        // Попълваме местоположението
+        location.type(locationText);
+        Assertions.assertEquals(locationText, location.value());
+
+        // Преминаваме към следващата стъпка
+        nextButton.click();
     }
 
 
+    public void fillContactInformation(String contactEmail, String contactPhone) {
 
-    public void fillLocationDetails(String street, String city,
-                                    String postalCode, String location) {
-
-        WebElement streetField = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(STREET)
-        );
-
-        streetField.sendKeys(Keys.chord(Keys.CONTROL, "a"));
-        streetField.sendKeys(Keys.BACK_SPACE);
-        streetField.sendKeys(street);
+        // Попълваме имейла
+        email.type(contactEmail);
 
         Assertions.assertEquals(
-                street,
-                streetField.getDomProperty("value"),
-                "Street field contains an incorrect value"
-        );
-
-        WebElement cityField = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(CITY)
-        );
-
-        cityField.sendKeys(Keys.chord(Keys.CONTROL, "a"));
-        cityField.sendKeys(Keys.BACK_SPACE);
-        cityField.sendKeys(city);
-
-        Assertions.assertEquals(
-                city,
-                cityField.getDomProperty("value"),
-                "City field contains an incorrect value"
-        );
-
-        WebElement postalCodeField = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(POSTAL_CODE)
-        );
-
-        postalCodeField.sendKeys(Keys.chord(Keys.CONTROL, "a"));
-        postalCodeField.sendKeys(Keys.BACK_SPACE);
-        postalCodeField.sendKeys(postalCode);
-
-        Assertions.assertEquals(
-                postalCode,
-                postalCodeField.getDomProperty("value"),
-                "Postal code field contains an incorrect value"
-        );
-
-        WebElement locationField = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(LOCATION)
-        );
-
-        locationField.sendKeys(Keys.chord(Keys.CONTROL, "a"));
-        locationField.sendKeys(Keys.BACK_SPACE);
-        locationField.sendKeys(location);
-
-        Assertions.assertEquals(
-                location,
-                locationField.getDomProperty("value"),
-                "Location field contains an incorrect value"
-        );
-
-        wait.until(ExpectedConditions.elementToBeClickable(NEXT)).click();
-    }
-
-
-    public void fillContactInformation(String email, String phone) {
-
-        WebElement emailField = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(EMAIL)
-        );
-
-        emailField.sendKeys(Keys.chord(Keys.CONTROL, "a"));
-        emailField.sendKeys(Keys.BACK_SPACE);
-        emailField.sendKeys(email);
-
-        Assertions.assertEquals(
-                email,
-                emailField.getDomProperty("value"),
+                contactEmail,
+                email.value(),
                 "Email field contains an incorrect value"
         );
 
-        WebElement phoneField = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(PHONE)
-        );
-
-        phoneField.sendKeys(Keys.chord(Keys.CONTROL, "a"));
-        phoneField.sendKeys(Keys.BACK_SPACE);
-        phoneField.sendKeys(phone);
+        // Попълваме телефона
+        phone.type(contactPhone);
 
         Assertions.assertEquals(
-                phone,
-                phoneField.getDomProperty("value"),
+                contactPhone,
+                phone.value(),
                 "Phone field contains an incorrect value"
         );
 
-        wait.until(ExpectedConditions.elementToBeClickable(NEXT)).click();
+        // Преминаваме към следващата стъпка
+        nextButton.click();
     }
+
 
     public void fillAdditionalDetails() {
 
-        WebElement agreeTerms = wait.until(
-                ExpectedConditions.elementToBeClickable(AGREE_TERMS)
-        );
+        // Маркираме съгласието с условията
+        agreeTerms.check();
 
-        WebElement checkbox = agreeTerms.findElement(
-                By.xpath(".//input[@type='checkbox']")
-        );
-
-        if (!checkbox.isSelected()) {
-            agreeTerms.click();
-        }
-
-        wait.until(ExpectedConditions.elementToBeClickable(NEXT)).click();
+        // Преминаваме към следващата стъпка
+        nextButton.click();
     }
-
 
     public void submitRequest() {
-        driver.findElement(SUBMIT).click();
+
+        // Изпращаме заявката
+        submitButton.click();
     }
+
 
     public boolean isDisplayed() {
         return wait.until(
@@ -233,7 +155,45 @@ public class NewRequestPage {
         ).isDisplayed();
     }
 
+    public boolean isRequestSubmittedSuccessfully() {
+
+        // Проверяваме съобщението за успешно изпращане
+        return wait.until(
+                ExpectedConditions.visibilityOfElementLocated(
+                        By.cssSelector("[data-testid='cs-form-submit-success']")
+                )
+        ).isDisplayed();
+    }
+
+    // Проверяваме дали wizard-ът е останал на първата стъпка
+    public boolean isOnFirstStep() {
+        return driver.findElement(WIZARD)
+                .getText()
+                .contains("Step 1 of 5: Basic Information");
+    }
+
     public void goBack() {
         driver.findElement(BACK).click();
     }
+
+    // Въвеждаме заглавие
+    public void enterTitle(String text) {
+        title.type(text);
+    }
+
+    // Връщаме съобщението за грешка
+    public String getTitleError() {
+        return title.errorText();
+    }
+
+    // Връщаме брояча на символите
+    public String getTitleCharCount() {
+        return title.charCount();
+    }
+
+    // Натискаме Next
+    public void clickNext() {
+        nextButton.click();
+    }
+
 }

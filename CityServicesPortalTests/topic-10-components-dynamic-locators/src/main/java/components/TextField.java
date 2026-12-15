@@ -38,6 +38,7 @@ public class TextField {
         element.sendKeys(Keys.chord(Keys.CONTROL, "a"));
         element.sendKeys(Keys.BACK_SPACE);
         element.sendKeys(text);
+
     }
 
     // Връщаме въведената стойност
@@ -54,4 +55,6 @@ public class TextField {
     public String charCount() {
         return driver.findElement(charCount).getText();
     }
+
+
 }
